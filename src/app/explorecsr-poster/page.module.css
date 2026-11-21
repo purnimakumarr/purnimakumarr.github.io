@@ -1,0 +1,14 @@
+.figure {
+  max-width: 46rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+  margin: "auto 0"
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

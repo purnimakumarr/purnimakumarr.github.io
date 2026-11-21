@@ -1,0 +1,54 @@
+/* Breakpoints: 800 */
+
+.role {
+  display: grid;
+  gap: 0.8rem;
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.role:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.role h3 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.roleOrg {
+  margin-top: 0.35rem;
+}
+
+.roleWhen {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.roleMeta {
+  color: var(--muted);
+}
+
+.bullets li {
+  position: relative;
+  margin-top: 0.7rem;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.bullets li::before {
+  content: "/";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+@media (min-width: 800px) {
+  .role {
+    grid-template-columns: 200px 1fr;
+    gap: 1rem 2rem;
+  }
+}

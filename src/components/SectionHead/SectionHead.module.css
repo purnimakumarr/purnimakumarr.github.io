@@ -1,0 +1,14 @@
+.sectionHead {
+  margin-bottom: 2.25rem;
+  max-width: 40rem;
+}
+
+.sectionHead h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.lede {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  max-width: 48ch;
+}

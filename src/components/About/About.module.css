@@ -1,0 +1,44 @@
+/* Breakpoints: 960 */
+
+.aboutGrid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.aboutText p + p {
+  margin-top: 1rem;
+}
+
+.aboutText {
+  max-width: 68ch;
+  color: var(--text);
+}
+
+.aboutText p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.nowCard {
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+
+.nowCard :global(.kicker) {
+  margin-top: 1.1rem;
+}
+
+.nowCard :global(.kicker):first-child {
+  margin-top: 0;
+}
+
+.nowCard p {
+  color: var(--muted);
+}
+
+@media (min-width: 960px) {
+  .aboutGrid {
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,343 @@
+/* Breakpoints: 720 / 800 / 960 (max 959) */
+
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.headerInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.headerInner > .logo {
+  justify-self: start;
+}
+
+.headerInner > .siteNav {
+  justify-self: center;
+}
+
+.headerTools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.journeyLink {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.journeyLink::after,
+.themeToggle::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms ease;
+  z-index: 100;
+}
+
+.journeyLink:hover::after,
+.journeyLink:focus-visible::after,
+.themeToggle:hover::after,
+.themeToggle:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Right-align so the tooltip stays inside the viewport at the header's edge */
+.themeToggle::after {
+  left: auto;
+  right: 0;
+  transform: translate(0, -4px);
+}
+
+.themeToggle:hover::after,
+.themeToggle:focus-visible::after {
+  transform: translate(0, 0);
+}
+
+.journeyLink:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.journeyLink[aria-current="page"] {
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.themeToggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+:global(html[data-theme="light"]) .themeToggle {
+  background: #fff3c4;
+  color: #86651a;
+  border-color: #f0dfa0;
+}
+
+:global(html[data-theme="dark"]) .themeToggle {
+  background: #e9e2ff;
+  color: #6650a4;
+  border-color: #d4c8f6;
+}
+
+.themeToggle:hover svg {
+  transform: rotate(12deg);
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.themeToggle svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 180ms ease;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.siteNav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.siteNav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.siteNav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.navIcon {
+  flex-shrink: 0;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.28rem;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+}
+
+.siteNav a:hover {
+  color: var(--text);
+}
+
+.navToggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text);
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burger::before {
+  top: -6px;
+}
+
+.burger::after {
+  top: 6px;
+}
+
+.navToggle.isOpen .burger {
+  background: transparent;
+}
+
+.navToggle.isOpen .burger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.navToggle.isOpen .burger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (min-width: 720px) {
+  .headerInner {
+    width: min(1080px, calc(100% - 3rem));
+  }
+}
+
+@media (max-width: 959px) {
+  .headerInner {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .journeyLink {
+    padding-inline: 0.7rem;
+  }
+
+  .navToggle {
+    display: inline-flex;
+  }
+
+  .headerInner > .siteNav {
+    justify-self: stretch;
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      visibility 0.22s;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.4rem 1.25rem 1.2rem;
+    background: var(--menu-bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .siteNav.isOpen {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .siteNav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .siteNav li {
+    width: 100%;
+  }
+
+  .siteNav a {
+    color: var(--text);
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeyLink::after,
+  .themeToggle::after {
+    transition: none;
+  }
+
+  .headerInner > .siteNav {
+    transition: none;
+  }
+}
