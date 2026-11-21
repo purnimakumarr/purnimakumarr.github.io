@@ -1,0 +1,137 @@
+/* Breakpoints: 800 / 960 */
+
+.projectsStack {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.projectList,
+.projectGrid,
+.minorGrid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.project {
+  padding: 1.3rem 1.25rem 1.4rem;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+:global(.card).project:active {
+  transform: translateY(-3px) scale(0.99);
+}
+
+:global(.card).project:hover {
+  border-color: var(--accent-strong);
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 40px var(--shadow),
+    0 0 0 1px var(--accent-glow);
+}
+
+.project h3 {
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.project p {
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
+.projectImage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: var(--surface, #f3f3f3);
+}
+
+.projectImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 250ms ease;
+}
+
+.project:hover .projectImage img {
+  transform: scale(1.03);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.project:hover :global(.chip) {
+  border-color: var(--accent-soft);
+}
+
+.more a {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.more a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.more {
+  margin-top: 1.4rem;
+}
+
+.project :global(.links) {
+  width: fit-content;
+  margin-left: auto;
+}
+
+@media (min-width: 800px) {
+  .projectGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .projectLg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+    padding: 1.7rem 1.6rem 1.8rem;
+    align-items: center;
+  }
+
+  .projectLg :global(.links) {
+    grid-column: span 2;
+    margin-top: auto;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .minorGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.card).project:hover {
+    transform: none;
+    transition: none;
+  }
+}

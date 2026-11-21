@@ -1,0 +1,23 @@
+.siteFooter {
+  border-top: 1px solid var(--line);
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.4rem 2rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.siteFooter a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.siteFooter a:hover {
+  color: var(--accent);
+}
