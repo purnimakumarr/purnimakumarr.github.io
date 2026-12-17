@@ -13,8 +13,8 @@ async function fetchProfile(): Promise<
   const res = await fetch(`https://api.github.com/users/${github.handle}`, {
     headers: {
       Accept: 'application/vnd.github+json',
-      ...(process.env.GITHUB_TOKEN && {
-        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      ...(process.env.TOKEN && {
+        Authorization: `Bearer ${process.env.TOKEN}`,
       }),
     },
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -31,12 +31,12 @@ async function fetchProfile(): Promise<
 }
 
 async function fetchContributions(): Promise<number> {
-  if (!process.env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set');
+  if (!process.env.TOKEN) throw new Error('TOKEN is not set');
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${process.env.TOKEN}`,
     },
     body: JSON.stringify({
       query: `query($login: String!) {

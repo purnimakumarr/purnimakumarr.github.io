@@ -21,7 +21,7 @@ No test suite. Copy `.env.example` to `.env.local` for local env vars.
 ## Environment
 
 - `NEXT_PUBLIC_SITE_URL`: canonical/OG/JSON-LD base URL (`src/lib/site.ts`). Set to the Vercel URL in production.
-- `GITHUB_TOKEN`: server-only, no scopes needed. Without it the GitHub contributions number silently uses the fallback value.
+- `TOKEN`: server-only, no scopes needed. Without it the GitHub contributions number silently uses the fallback value.
 
 ## Architecture
 
