@@ -6,10 +6,11 @@ import clsx from 'clsx';
 import styles from './About.module.css';
 
 const now = [
-  ['building', 'second-brain'],
-  ['learning', 'ai-assisted engineering'],
-  ['focus', 'becoming a stronger engineer'],
-  ['off-screen', 'reading a mystery novel, making coffee, collecting playlists'],
+  ['exploring', 'ai-native engineering & system design'],
+  ['work', 'simplifying complex financial systems'],
+  ['building', "things I'd actually want to use"],
+  ['reading', 'fiction, mysteries & romance books'],
+  ['off-screen', 'coffee & analog hobbies'],
 ];
 
 export default function About() {

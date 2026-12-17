@@ -11,7 +11,7 @@ export const profile = {
 };
 
 export const about = [
-  "Hi, I'm Purnima, a full-stack engineer who builds financial software. For the past two years, I've worked on loan and lease platforms, turning complex business workflows (including loan origination, credit assessment, compliance, & loan management) into reliable, maintainable software modules. I work across the stack with C#/.NET, Java, Node.js, React, and Next.js, and I care about code that stays correct as requirements change.",
+  "Hi, I'm Purnima, a full-stack engineer based in Delhi, India. For the past two years, I've worked on loan and lease platforms, turning complex business workflows (including loan origination, credit assessment, compliance, & loan management) into reliable, maintainable software modules. I work across the stack with React, and Next.js., Node.js, C#/.NET, Java",
 
   "Outside work, I build to learn. My side projects started as a way to practice ideas in places where I could make all the decisions. My recent project Moviesync is the one I built for myself, a place to keep track of what I've watched and what's next.  I'm looking for roles where correctness matters and I can keep growing as an engineer. When I'm not coding, I'm usually reading a book",
 ];
@@ -27,7 +27,7 @@ export const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/purnimakumarr/' },
   { label: 'LeetCode', href: 'https://leetcode.com/u/purnimakumarrr/' },
   { label: 'X', href: 'https://x.com/purnimakumarr' },
-  { label: 'Instagram', href: 'https://www.instagram.com/purnima.archive' },
+  { label: 'Instagram', href: 'https://www.instagram.com/purnimaarchive' },
 ];
 
 export interface Role {
@@ -46,7 +46,7 @@ export const roles: Role[] = [
     location: 'Faridabad, Haryana',
     period: 'Jan 2025 — Present',
     bullets: [
-      "As an Associate Software Engineer at Yamaha Motor Solutions India (YMSLI), I am part of the core Leasing Engineering team, contributing to Loan & Lease Management applications that demonstrate business workflows and technical capabilities to prospective clients across the Yamaha Financial Services ecosystem. Beyond writing code, I focus on engineering quality: building modular, maintainable, and production-ready systems. I'm also exploring AI-assisted software development to improve productivity and problem-solving, while continuing to strengthen my skills in system design, frontend architecture, and full-stack development.",
+      "As an Associate Software Engineer at Yamaha Motor Solutions India (YMSLI), I am part of the core Leasing Engineering team, contributing to Loan & Lease Management applications that demonstrate business workflows and technical capabilities to prospective clients across the Yamaha Financial Services ecosystem. Beyond writing code, I focus on engineering quality: building modular, maintainable, and production-ready systems. I'm also exploring AI-assisted software development to improve productivity and problem-solving, while continuing to strengthen my skills in system design, and full-stack development.",
     ],
   },
   {
@@ -55,7 +55,7 @@ export const roles: Role[] = [
     location: 'Remote',
     period: 'Jan 2024 — Jun 2024',
     bullets: [
-      'Utilized ResNet18, VGG16, and AlexNet for transfer learning on the ADHD-200 dataset, analysing 2D slices from 3D sMRI scans.',
+      'Selected from a pool of 2,000+ undergraduate and postgraduate applicants across India for a research programme offered by IIT Roorkee. Under the mentorship of Dr. Bharti, Associate Professor at the University of Delhi, I explored transfer learning techniques for ADHD detection using medical data.',
     ],
     link: { label: 'View research poster', href: '/explorecsr-poster' },
   },
@@ -81,7 +81,7 @@ export const journey: JourneyItem[] = [
     when: '2025',
     title: 'Yamaha',
     detail:
-      'Completed the MSc with an 8.4 CGPA and joined Yamaha Motor Solutions India as Software Engineer.',
+      'Completed the MSc with an 8.4 CGPA and joined Yamaha Motor Solutions India as an Associate Software Engineer.',
   },
   {
     when: '2024',
@@ -141,13 +141,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'movieSync',
-    tag: 'web-app',
-    size: 'lg',
-    image: 'moviesync',
-    imageAlt: 'movieSync movie discovery dashboard',
+    name: 'Earthly',
+    tag: 'backend-heavy',
+    size: 'sm',
+    image: 'earthly',
+    imageAlt: 'earthly expeditions',
     summary:
-      'A movie discovery app with OMDb search, title pages, and signed-in favorites, watch later, and watched lists. Express APIs use OIDC, PostgreSQL stores the data, and requests are encrypted with RSA and AES. Rate limiting sits on the API. The profile dashboard sums watch time, genres, languages, and IMDb votes.',
+      "Earthly is a booking platform for small-group, low-impact expeditions across India. Travelers browse trips, view routes on a map, book a departure, pay through Razorpay and review the trips they've taken. Admins manage the catalogue from the same app.",
+    stack: ['Node.js', 'Express.js', 'MongoDB'],
+    live: 'https://earthly-1ci3.onrender.com/',
+    source: 'https://github.com/purnimakumarr/earthly',
+  },
+  {
+    name: 'movieSync',
+    tag: 'fullstack',
+    size: 'lg',
+    image: 'spin-the-wheel',
+    imageAlt: 'movieSync movie discovery app',
+    summary:
+      'MovieSync is a movie and TV discovery app that lets users find titles, manage Favourites, Watch Later, and Watched lists, and explore insights into their viewing preferences. Its Spin the Wheel feature supports semantic mood-based search, allowing users to describe what they\'re in the mood for (e.g., "feel-good heist") and discover titles based on plot meaning rather than keywords. This is powered by embeddings generated using the open-source bge-small-en-v1.5 model. Smart Spin takes recommendations further by building a taste profile from saved lists, weighing genres, directors, and actors to suggest personalised picks with explainable reasoning (e.g., "Because you saved 2 films by Christopher Nolan").',
     stack: [
       'React',
       'TypeScript',
@@ -155,48 +167,52 @@ export const projects: Project[] = [
       'Redux Toolkit',
       'Auth0',
       'PostgreSQL',
-      'OMDb API',
+      'TMDB API',
     ],
     live: 'https://moviesync-xi.vercel.app',
     source: 'https://github.com/purnimakumarr/moviesync',
   },
   {
-    name: 'The Wild Oasis - Hotel Management App',
-    tag: 'course',
+    name: 'The RoseBud Manager',
+    tag: 'frontend-heavy',
     size: 'md',
-    image: 'the-wild-oasis-resort-dashboard',
-    imageAlt: 'wild oasis dashboard',
+    image: 'rosebud-manager',
+    imageAlt: 'roasebud manager dashboard',
     summary:
-      'The Wild Oasis is a hotel management app. It allows hotel staff to manage cabins, track bookings, handle guest check-ins and check-outs. It also includes a visual dashboard with sales, occupancy, and stay-duration insights to help monitor hotel performance at a glance.',
-    stack: ['React', 'React Query', 'Supabase', 'React Router'],
-    live: 'https://wild-oasis-resort.vercel.app',
-    source:
-      'https://github.com/purnimakumarr/learning-react/tree/main/17-The-Wild-Oasis',
+      "The RoseBud Manager is a hotel management app inspired by the Rosebud Motel from Schitt's Creek. It allows hotel staff to manage cabins, track bookings, handle guest check-ins and check-outs. It also includes a visual dashboard with sales, occupancy, and stay-duration insights to help monitor hotel performance at a glance.",
+    stack: [
+      'React',
+      'React Query',
+      'Supabase',
+      'React Router',
+      'Tanstack Query',
+    ],
+    live: 'https://rosebud-manager.vercel.app/',
+    source: 'https://github.com/purnimakumarr/the-rosebud-manager',
   },
   {
-    name: 'The Wild Oasis - Cabin Booking App',
-    tag: 'course',
+    name: 'The RoseBud Stays',
+    tag: 'fullstack',
     size: 'md',
-    image: 'the-wild-oasis-bookings-cabins',
-    imageAlt: 'cabins booking app',
+    image: 'roasebud-stays',
+    imageAlt: 'rosebud stays',
     summary:
-      'Complementary customer-facing cabin booking webapp. It allows users to browse luxury cabins, view cabin details, check available dates, and create reservations. Logged-in users can manage their bookings, edit or delete reservations, and update their profile information. Supabase handles cabin, guest, and booking data, while NextAuth provides secure Google sign-in.',
+      "The RoseBud Stays is a customer-facing cabin booking application inspired by the iconic Rosebud Motel from the American sitcom Schitt's Creek. Built with Next.js, React, Supabase, and NextAuth, the platform offers a seamless experience for discovering and booking luxury cabins. Users can explore properties, view detailed cabin information, check availability, and make reservations. Authenticated users can also manage their bookings, modify or cancel reservations, and update their profiles. Supabase powers data management for cabins, guests, and reservations, while NextAuth enables secure authentication through Google sign-in.",
     stack: ['Next.js', 'Supabase', 'Tailwind CSS', 'NextAuth'],
-    live: 'https://the-wild-oasis-bookings.vercel.app',
-    source:
-      'https://github.com/purnimakumarr/learning-react/tree/main/21-The-Wild-Oasis-Website',
+    live: 'https://the-rosebud-stays.vercel.app/',
+    source: 'https://github.com/purnimakumarr/the-rosebud-stays',
   },
   {
-    name: 'Today I Learnt',
-    tag: 'web-app',
+    name: 'Tidbit',
+    tag: 'frontend-heavy',
     size: 'sm',
     summary:
       'An interactive platform where users share daily facts, vote as interesting, mind-blowing, or false, and engage in community-driven fact-checking with a "disputed" label for conflicting votes.',
-    image: 'today-i-learnt',
-    imageAlt: 'today i learnt app',
-    stack: ['JavaScript'],
-    live: 'https://todayilearntafact.netlify.app/',
-    source: 'https://github.com/purnimakumarr/today-i-learnt',
+    image: 'tidbit',
+    imageAlt: 'tidbit app',
+    stack: ['JavaScript', 'React'],
+    live: 'https://tidbit-community.vercel.app/',
+    source: 'https://github.com/purnimakumarr/tidbit',
   },
   {
     name: 'Simon Game',
@@ -211,24 +227,6 @@ export const projects: Project[] = [
     source: 'https://github.com/purnimakumarr/simon-game',
   },
   {
-    name: 'Movie recommendation system',
-    tag: 'coursework',
-    size: 'sm',
-    summary:
-      'This system helps users find relevant content more easily and improves how online content is delivered in various digital applications.',
-    stack: ['Python', 'Jupyter'],
-    source: 'https://github.com/purnimakumarr/movie-recommendation-system',
-  },
-  {
-    name: 'Synthetic image detector',
-    tag: 'coursework',
-    size: 'sm',
-    summary:
-      'A robust image classification model to distinguish between real and AI-generated (synthetic) images. The model leverages convolutional neural networks (CNNs) and hyperparameter tuning to achieve high accuracy.',
-    stack: ['Python', 'Jupyter'],
-    source: 'https://github.com/purnimakumarr/synthetic-image-detector',
-  },
-  {
     name: 'Omnifood - Meal Subscription Service',
     tag: 'website',
     size: 'sm',
@@ -236,7 +234,7 @@ export const projects: Project[] = [
     imageAlt: 'omnifood website',
     summary:
       'Omnifood is an AI-powered food subscription service that makes people healthy. I built this website while pursuing my HTML and CSS course from Udemy under the guidance of the course instructor.',
-    stack: ['HTML', 'CSS'],
+    stack: ['HTML', 'CSS', 'JS'],
     source:
       'https://github.com/purnimakumarr/html-css-course/tree/main/07-Omnifood',
     live: 'https://omnifood-purnima.netlify.app/',
@@ -355,7 +353,7 @@ export const awards = [
   },
   {
     title: 'Major Ashwani Kumar Kanva Memorial Award',
-    detail: 'Received scholorship',
+    detail: 'Received scholarship',
   },
   {
     title: 'CBSE Certificate of Merit',
