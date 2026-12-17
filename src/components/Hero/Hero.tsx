@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import portrait from '@/assets/portrait.jpg';
+import portrait from '@/assets/portrait.jpeg';
 import { profile } from '@/lib/data/profile';
 import type { LiveStats } from '@/lib/stats';
 import StatsCounter from './StatsCounter';

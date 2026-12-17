@@ -5,7 +5,7 @@
   gap: 1.5rem;
 }
 
-.aboutText p + p {
+.aboutText p+p {
   margin-top: 1rem;
 }
 
@@ -39,6 +39,6 @@
   .aboutGrid {
     grid-template-columns: 1.45fr 0.75fr;
     gap: 2rem;
-    align-items: stretch;
+    align-items: center;
   }
 }
